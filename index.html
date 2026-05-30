@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save the Date · Jose & Victoria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #faf6f0;
+      --gold:    #b89a6a;
+      --dark:    #2c2119;
+      --muted:   #7a6a58;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+    }
+
+    /* ── Petals ── */
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .petal {
+      position: absolute;
+      top: -40px;
+      width: 14px;
+      height: 20px;
+      border-radius: 60% 40% 60% 40% / 50% 50% 50% 50%;
+      opacity: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg); opacity: .7; }
+      100% { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+    }
+
+    /* ── Layout ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(184,154,106,.35);
+      border-radius: 4px;
+      padding: 3.5rem 3rem;
+      max-width: 540px;
+      width: 100%;
+      box-shadow: 0 8px 40px rgba(44,33,25,.08);
+      animation: rise .9s ease both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin: 1.4rem auto;
+      width: 80%;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+    .divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
+    .divider-icon { color: var(--gold); font-size: 1rem; }
+
+    /* ── Text ── */
+    .save { font-size: .78rem; letter-spacing: .35em; text-transform: uppercase; color: var(--muted); }
+    .the-date { font-size: .78rem; letter-spacing: .35em; text-transform: uppercase; color: var(--muted); }
+
+    .names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 8vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--dark);
+      margin: .6rem 0 .2rem;
+    }
+    .names em { font-style: italic; color: var(--gold); }
+
+    .ampersand {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(2rem, 6vw, 3rem);
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+
+    .wedding-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.15rem, 3.5vw, 1.5rem);
+      letter-spacing: .08em;
+      color: var(--dark);
+      margin-top: 1rem;
+    }
+
+    .location {
+      font-size: .78rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: .5rem;
+    }
+
+    /* ── Countdown ── */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 58px;
+    }
+    .unit-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .unit-label {
+      font-size: .62rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: .3rem;
+    }
+
+    /* ── Footer note ── */
+    .note {
+      margin-top: 2.2rem;
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 420px) {
+      .card { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Falling petals -->
+  <div class="petals" id="petals"></div>
+
+  <main class="page">
+    <div class="card">
+
+      <p class="save">— Save —</p>
+      <p class="the-date">— the Date —</p>
+
+      <div class="divider"><span class="divider-icon">✦</span></div>
+
+      <div class="names">
+        <em>Jose</em>
+        <span class="ampersand">&amp;</span>
+        <em>Victoria</em>
+      </div>
+
+      <div class="divider"><span class="divider-icon">✦</span></div>
+
+      <p class="wedding-date">May 8, 2027</p>
+      <p class="location">Knoxville, Tennessee</p>
+
+      <!-- Countdown -->
+      <div class="countdown">
+        <div class="unit"><span class="unit-num" id="cd-days">–</span><span class="unit-label">Days</span></div>
+        <div class="unit"><span class="unit-num" id="cd-hours">–</span><span class="unit-label">Hours</span></div>
+        <div class="unit"><span class="unit-num" id="cd-min">–</span><span class="unit-label">Minutes</span></div>
+        <div class="unit"><span class="unit-num" id="cd-sec">–</span><span class="unit-label">Seconds</span></div>
+      </div>
+
+      <p class="note">Formal invitation to follow</p>
+
+    </div>
+  </main>
+
+  <script>
+    /* ── Countdown ── */
+    const wedding = new Date('2027-05-08T00:00:00');
+    function tick() {
+      const now  = new Date();
+      const diff = wedding - now;
+      if (diff <= 0) {
+        document.querySelector('.countdown').innerHTML = '<p style="color:var(--gold);font-family:Cormorant Garamond,serif;font-size:1.6rem;font-style:italic">Today is the day! 🎉</p>';
+        return;
+      }
+      const days  = Math.floor(diff / 864e5);
+      const hours = Math.floor((diff % 864e5) / 36e5);
+      const mins  = Math.floor((diff % 36e5) / 6e4);
+      const secs  = Math.floor((diff % 6e4) / 1e3);
+      document.getElementById('cd-days').textContent  = String(days).padStart(3,'0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+      document.getElementById('cd-min').textContent   = String(mins).padStart(2,'0');
+      document.getElementById('cd-sec').textContent   = String(secs).padStart(2,'0');
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    /* ── Petals ── */
+    const colors = ['#f7c5c5','#f9d9c9','#f5e6d3','#f0d4b0','#fce4ec'];
+    const container = document.getElementById('petals');
+    function spawnPetal() {
+      const el = document.createElement('div');
+      el.className = 'petal';
+      const size = 8 + Math.random() * 10;
+      el.style.cssText = [
+        `left:${Math.random()*100}vw`,
+        `width:${size}px`,
+        `height:${size * 1.4}px`,
+        `background:${colors[Math.floor(Math.random()*colors.length)]}`,
+        `animation-duration:${5 + Math.random()*8}s`,
+        `animation-delay:${Math.random()*4}s`,
+        `transform:rotate(${Math.random()*360}deg)`,
+        `border-radius:${Math.random()>0.5?'60% 40% 60% 40%':'40% 60% 40% 60%'} / 50% 50% 50% 50%`
+      ].join(';');
+      container.appendChild(el);
+      // remove after animation
+      el.addEventListener('animationend', () => el.remove());
+    }
+    // initial burst
+    for (let i = 0; i < 18; i++) spawnPetal();
+    // continuous drizzle
+    setInterval(spawnPetal, 600);
+  </script>
+</body>
+</html>
